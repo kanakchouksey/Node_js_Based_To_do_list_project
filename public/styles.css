@@ -1,0 +1,43 @@
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav{
+    background-color: rgb(175, 175, 229);
+    padding: 10px 20px;
+}
+
+nav ul{
+    list-style: none;
+    margin: none;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    
+}
+
+nav ul li{
+  display: inline;
+}
+
+nav ul li a{
+    color: rgb(72, 72, 204);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 2px;
+    border-radius: 10px;
+    
+    
+    
+}
+
+nav ul li a:hover{
+    border: 2px solid  rgb(72, 72, 204);;
+   
+}
+hr{
+    margin: 0;
+    border: 0;
+    border-top: 2px solid;
+}
