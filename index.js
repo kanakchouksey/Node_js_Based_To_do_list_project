@@ -24,4 +24,14 @@ app.get("/update",(req,resp)=>{
 })
 
 
+app.post("/update",(req,resp)=>{
+    resp.redirect("/")
+})
+
+
+app.post("/add",(req,resp)=>{
+    resp.redirect("/")
+})
+
+
 app.listen(3200)
