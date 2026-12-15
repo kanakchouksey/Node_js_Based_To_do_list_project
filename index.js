@@ -22,8 +22,13 @@ const connection =async ()=>{
 app.use(express.urlencoded({extended:false}))
 
 
-app.get("/",(req,resp)=>{
-    resp.render("list")
+app.get("/",async(req,resp)=>{
+    const db = await connection()
+    const collection = db.collection(collectionName)
+    const data = await collection.find().toArray()
+    console.log(data)
+
+    resp.render("list",{data})
 })
 
 
