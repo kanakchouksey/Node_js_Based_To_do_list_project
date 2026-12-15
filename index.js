@@ -1,6 +1,7 @@
 import express from 'express'
 import path from 'path'
-import { MongoClient } from 'mongodb'
+import { MongoClient,ObjectId } from 'mongodb'
+import { connect } from 'http2'
 
 const app = express()
 const publicPath=path.resolve("public")
@@ -47,6 +48,8 @@ app.post("/update",(req,resp)=>{
 })
 
 
+
+
 app.post("/add", async (req,resp)=>{
     const db = await connection()
     const collection = db.collection(collectionName)
@@ -63,5 +66,14 @@ app.post("/add", async (req,resp)=>{
     }
 })
 
+
+app.get("/delete/:id", async (req,resp)=> {
+    console.log(req.params.id)
+    const db = await connection()
+    const collection = db.collection(collectionName)
+    const del= await collection.deleteOne({_id:new ObjectId(req.params.id)})
+    console.log(del)
+
+})
 
 app.listen(3200)
