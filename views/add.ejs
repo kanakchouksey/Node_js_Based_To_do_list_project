@@ -7,21 +7,22 @@
     <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-     <%- include("navbar") %>
-    
+    <%- include("navbar") %>
 
     <div class="container">
         <h1>Add new task</h1>
+
         <form action="/add" method="post">
             <input type="text" placeholder="enter task title" name="title">
             <br>
             <br>
+
             <textarea name="description" id=""></textarea>
             <br>
             <br>
 
             <button>Add New Task</button>
         </form>
-    </div>    
+    </div>
 </body>
 </html>

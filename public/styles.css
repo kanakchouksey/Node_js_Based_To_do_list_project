@@ -135,3 +135,8 @@ button:hover {
 .task-box button:hover {
     opacity: 0.85;
 }
+
+.task-box a {
+    text-decoration: none;
+    color: white;
+}

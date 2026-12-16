@@ -11,29 +11,26 @@
 <body>
     <%- include("navbar") %>
 
+    <div class="container">
+        <h1>Task list page</h1>
 
-        <div class="container">
-            <h1>Task list page</h1>
+        <ul>
+            <% for(let tasks=0;tasks<data.length;tasks++){ %>
+                <li class="task-box">
+                    <h3><%= data[tasks].title %></h3>
+                    <p><%= data[tasks].description %></p>
 
-            <ul>
-                <% for(let tasks=0;tasks<data.length;tasks++){ %>
-                    <li class="task-box">
-                        <h3><%= data[tasks].title %></h3>
-                        <p><%= data[tasks].description %></p>
+                    <button type="button">
+                        <a href="/update/<%= data[tasks]._id%>">Update</a>
+                    </button>
 
-                        <button type="button"><a href="/update">Update</a></button>
-                        <button type="button"><a href="/delete/<%= data[tasks]._id %>">Delete</a></button>
-                    </li>
-                    <%}%>
-
-
-
-            </ul>
-
-
-
-        </div>
+                    <button type="button">
+                        <a href="/delete/<%= data[tasks]._id %>">Delete</a>
+                    </button>
+                </li>
+            <%}%>
+        </ul>
+    </div>
 
 </body>
-
 </html>
